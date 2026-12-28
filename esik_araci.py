@@ -108,6 +108,7 @@ def rapor():
 
 
 def yazdir(modeller, esik):
+      # Kullanıcının girdiği eşiğin test setindeki sonucunu yazdırır
     print("(test seti sonuçları)")
     for ad, (y, p) in modeller:
         m = metrikler(y, p, esik)
@@ -124,6 +125,7 @@ def main():
     modeller = rapor()
     if args.esik is not None:
         yazdir(modeller, args.esik)
+              print(f"{'':18s} {m['FN']} vaka kaçtı, {m['FP']} yanlış alarm var")
         return
     while True:
         try:
